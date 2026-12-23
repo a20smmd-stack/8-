@@ -1,0 +1,21 @@
+name: Test License
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Login test
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          docker run --rm -e UNITY_EMAIL -e UNITY_PASSWORD \
+            unityci/editor:ubuntu-2022.3.62f1-android-3 bash -c '
+            echo "email chars: ${#UNITY_EMAIL}, password chars: ${#UNITY_PASSWORD}"
+            C=$(find /opt/unity -type f -name Unity.Licensing.Client | head -1)
+            "$C" --activate-all --include-personal --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" 2>&1
+            echo "exit code: $?"
+            "$C" --return-ulf >/dev/null 2>&1 || true
+            '
