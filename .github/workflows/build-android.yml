@@ -16,6 +16,7 @@ jobs:
           cliVersion: v0.1.77
           projectPath: FantasyCustoms
           targetPlatform: Android
+          androidTargetSdkVersion: AndroidApiLevel34
           versioning: None
           allowDirtyBuild: true
       - uses: actions/upload-artifact@v4
